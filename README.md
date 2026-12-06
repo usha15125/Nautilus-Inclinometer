@@ -2,13 +2,15 @@
 
 **Genre:** 2D Physics-Driven Underwater Submarine Racing & Exploration  
 **Engine:** Vanilla HTML5 Canvas · CSS3 · Web Audio API  
-**Persistence Key:** `nautilus_inclinometer_g0562_save_v2` (`localStorage`)
+**Persistence Key:** `nautilus_inclinometer_g0562_save_v2` (`localStorage`)  
+**Live Demo:** https://usha15125.github.io/Nautilus-Inclinometer/  
+**Repository:** https://github.com/usha15125/Nautilus-Inclinometer
 
 ---
 
 ## Project Overview
 
-**Nautilus Inclinometer (G0562)** is a responsive 2D underwater expedition and action-racing game. Pilots trim hull pitch inclination, balance buoyancy and hydrodynamic lift, manage Hydro Boost and life-support Oxygen reserves, deploy Active Sonar to locate sunken relics in pitch-black waters, and customize four distinct submarine classes across three deep-sea biomes.
+**Nautilus Inclinometer (G0562)** is an interactive submarine exploration and action-racing game that challenges players to navigate underwater environments across three distinct ocean depths. Pilots trim hull pitch inclination, balance buoyancy and hydrodynamic lift, manage Hydro Boost and life-support Oxygen reserves, deploy Active Sonar to locate sunken relics in pitch-black waters, and customize four distinct submarine classes.
 
 ---
 
@@ -103,16 +105,17 @@ Nautilus-Inclinometer/
 - **Vanilla JavaScript (ES6+, `'use strict'`)** (no external frameworks, bundlers, or external asset dependencies)
 - **Web Audio API** (synthesized procedural SFX and ambient ocean drone)
 - **Web Storage API (`localStorage`)** (client-side save persistence)
+- **Git, GitHub & GitHub Pages** (version control and static web hosting)
 
 ---
 
 ## Installation & Execution Instructions
 
-No build step or package installation is required.
+Play directly online at **[https://usha15125.github.io/Nautilus-Inclinometer/](https://usha15125.github.io/Nautilus-Inclinometer/)** or run locally (no build step or package installation required):
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/<your-username>/Nautilus-Inclinometer.git
+   git clone https://github.com/usha15125/Nautilus-Inclinometer.git
    cd Nautilus-Inclinometer
    ```
 2. **Run via VS Code Live Server (Recommended):**
