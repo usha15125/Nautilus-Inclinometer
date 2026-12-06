@@ -75,6 +75,7 @@ In each sector dive, pilots balance speed, precision steering, resource conserva
 | `R` | Quick Restart (from Pause, Game Over, or Victory) |
 | `H` | Toggle Clean View (while Paused) |
 | `Enter` | Advance / Quick Retry from Menu, Victory, or Game Over |
+[Detailed Game Controls](docs/CONTROLS.md)
 
 ---
 
