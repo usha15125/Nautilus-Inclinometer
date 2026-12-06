@@ -2,7 +2,12 @@
    Nautilus Inclinometer (G0562)
    Main stylesheet for the submarine exploration game
    ========================================================= */
-*,
+/*
+ * Nautilus Inclinometer - G0562
+ * Main stylesheet.
+ * Controls the visual design, layout, colors and animations.
+ */
+ *,
 *::before,
 *::after {
   box-sizing: border-box;
