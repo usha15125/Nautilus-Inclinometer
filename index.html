@@ -30,6 +30,7 @@
             <div class="control-chip"><kbd>Space</kbd><span>Boost</span></div>
             <div class="control-chip"><kbd>E</kbd><span>Sonar</span></div>
             <div class="control-chip"><kbd>Esc</kbd><span>Pause</span></div>
+            <div class="control-chip"><kbd>R</kbd><span>Restart</span></div>
           </div>
 
           <div class="best-record" id="menuCareerSummary">Unlocked: Level 1 / 3 · Crystals: 0</div>
@@ -108,36 +109,85 @@
 
       <!-- 3. Controls & Briefing Overlay -->
       <section class="overlay-screen is-hidden" id="tutorialScreen" aria-label="Controls Tutorial">
-        <div class="panel-card">
-          <div class="badge">PILOT BRIEFING</div>
-          <h2 class="panel-heading">Controls &amp; Mission Systems</h2>
-
-          <div class="tutorial-grid">
-            <div class="tutorial-item">
-              <strong>Inclination &amp; Lift (<kbd>A</kbd>/<kbd>D</kbd> or <kbd>&larr;</kbd>/<kbd>&rarr;</kbd>)</strong>
-              <p>Tilt your nose up or down to glide cleanly through narrow passages, vents, and thermal currents.</p>
+        <div class="panel-card panel-card--wide">
+          <div class="panel-header-row">
+            <div>
+              <div class="badge">PILOT BRIEFING</div>
+              <h2 class="panel-heading">Submarine Controls &amp; Systems</h2>
             </div>
-            <div class="tutorial-item">
-              <strong>Thrust &amp; Depth (<kbd>W</kbd>/<kbd>S</kbd> or <kbd>&uarr;</kbd>/<kbd>&darr;</kbd>)</strong>
-              <p>Accelerate upward or brake and dive. Forward momentum converts pitch angle into vertical lift.</p>
-            </div>
-            <div class="tutorial-item">
-              <strong>Hydro Boost &amp; Crystals (<kbd>Space</kbd>)</strong>
-              <p>Burn boost energy for surge speed. Collect Energy Crystals to fulfill level quotas, earn Credits, and refill O<sub>2</sub>.</p>
-            </div>
-            <div class="tutorial-item">
-              <strong>Biomes, Surges &amp; Supply Pods</strong>
-              <p>Watch for environmental surge alerts and open Supply Capsules (by contact or Sonar <kbd>E</kbd>) to restore O<sub>2</sub>, Hull, and Boost.</p>
-            </div>
-            <div class="tutorial-item tutorial-item--wide">
-              <strong>Active Sonar Pulse (<kbd>E</kbd>)</strong>
-              <p>Press <kbd>E</kbd> to emit a 520px sonar wave (5.5s cooldown). Echoes outline obstacles in dark depths and reveal hidden Underwater Relics for +5 Crystals, bonus Score, and O<sub>2</sub>.</p>
-            </div>
+            <button class="btn btn-ghost btn-sm" id="tutorialBackBtn" type="button">Back to Menu</button>
           </div>
 
-          <div class="button-row">
-            <button class="btn btn-primary" id="tutorialLevelsBtn" type="button">Choose Level</button>
-            <button class="btn btn-secondary" id="tutorialBackBtn" type="button">Back to Menu</button>
+          <div class="controls-layout">
+            <div class="settings-box">
+              <h3 class="section-title">Keyboard Controls</h3>
+              <div class="controls-list">
+                <div class="key-row">
+                  <div class="key-combo"><kbd>W</kbd> / <kbd>&uarr;</kbd></div>
+                  <div class="key-detail">
+                    <strong>Thrust &amp; Ascend</strong>
+                    <span>Accelerate forward and rise in the water column.</span>
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-combo"><kbd>S</kbd> / <kbd>&darr;</kbd></div>
+                  <div class="key-detail">
+                    <strong>Brake &amp; Dive</strong>
+                    <span>Reduce forward speed and descend into deeper lanes.</span>
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-combo"><kbd>A</kbd> / <kbd>&larr;</kbd> · <kbd>D</kbd> / <kbd>&rarr;</kbd></div>
+                  <div class="key-detail">
+                    <strong>Trim Pitch Angle</strong>
+                    <span>Tilt nose up (<kbd>A</kbd>/<kbd>&larr;</kbd>) or down (<kbd>D</kbd>/<kbd>&rarr;</kbd>) to convert speed into smooth lift.</span>
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-combo"><kbd>Space</kbd></div>
+                  <div class="key-detail">
+                    <strong>Hydro Boost</strong>
+                    <span>Hold for high-speed surge; energy recharges automatically when released.</span>
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-combo"><kbd>E</kbd></div>
+                  <div class="key-detail">
+                    <strong>Active Sonar Pulse</strong>
+                    <span>Emit a 520px wave (5.5s cooldown) to outline hazards, lock Relics, and open close Supply Pods.</span>
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-combo"><kbd>Esc</kbd> · <kbd>R</kbd> · <kbd>H</kbd></div>
+                  <div class="key-detail">
+                    <strong>Pause, Restart &amp; Clean View</strong>
+                    <span><kbd>Esc</kbd> pauses/resumes, <kbd>R</kbd> restarts, and <kbd>H</kbd> hides blur overlay while paused.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-box">
+              <h3 class="section-title">Exploration &amp; Survival</h3>
+              <div class="tutorial-tips">
+                <div class="tutorial-item">
+                  <strong>Hull, Oxygen &amp; Upgrades</strong>
+                  <p>Avoid rocks, mines, and barriers. Cruise near the surface to recover O<sub>2</sub>, and upgrade Engine, Hull, and O<sub>2</sub> in the Garage.</p>
+                </div>
+                <div class="tutorial-item">
+                  <strong>Crystals, Relics &amp; Supply Pods</strong>
+                  <p>Collect Crystals for mission quotas and O<sub>2</sub>/Boost, recover 3 hidden Relics per sector, and trigger green Supply Capsules for O<sub>2</sub> + Hull repair.</p>
+                </div>
+                <div class="tutorial-item">
+                  <strong>Dynamic Surges &amp; Vents</strong>
+                  <p>Watch the bottom-right Hydro Monitor and screen rim warnings before timed currents and Volcanic Trench vent eruptions strike.</p>
+                </div>
+              </div>
+
+              <div class="button-row controls-cta-row">
+                <button class="btn btn-primary" id="tutorialLevelsBtn" type="button">Select Dive Level</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -488,6 +488,62 @@ kbd {
   display: none;
 }
 
+.controls-layout {
+  display: grid;
+  grid-template-columns: 1.22fr 0.95fr;
+  gap: 12px;
+}
+
+.controls-list,
+.tutorial-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.key-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(5, 22, 34, 0.8);
+  border: 1px solid rgba(90, 175, 198, 0.22);
+}
+
+.key-combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  color: #8cc2d4;
+}
+
+.key-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.key-detail strong {
+  font-size: 11px;
+  color: #7eeeff;
+}
+
+.key-detail span {
+  font-size: 10px;
+  line-height: 1.38;
+  color: #b7dce8;
+}
+
+.controls-cta-row {
+  margin-top: auto;
+  justify-content: flex-end;
+}
+
 .tutorial-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -678,10 +734,20 @@ kbd {
 @media (max-width: 760px) {
   .level-grid,
   .settings-layout,
+  .controls-layout,
   .victory-columns,
   .tutorial-grid,
   .garage-layout {
     grid-template-columns: 1fr;
+  }
+
+  .key-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .key-combo {
+    justify-content: flex-start;
   }
 }
 
