@@ -3,14 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nautilus Inclinometer (G0562) — 2D HTML5 Canvas underwater submarine racing game" />
   <title>Nautilus Inclinometer (G0562)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="game-shell">
-    <canvas id="gameCanvas" width="960" height="540" aria-label="Nautilus Inclinometer game canvas">
-      Your browser does not support the HTML5 Canvas element.
-    </canvas>
+    <div class="stage-frame" id="stageFrame">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Nautilus Inclinometer game canvas">
+        Your browser does not support the HTML5 Canvas element.
+      </canvas>
+
+      <!-- 1. Main Menu Overlay -->
+      <section class="overlay-screen" id="menuScreen" aria-label="Main Menu">
+        <div class="panel-card panel-card--hero">
+          <div class="badge">GAME ID · G0562 · 3-BIOME ABYSSAL EXPEDITION</div>
+          <h1 class="game-title">NAUTILUS INCLINOMETER</h1>
+          <p class="game-subtitle">
+            Pilot your chamber-ballast submarine across three distinct ocean depths — from the Sunlit Coral Shelf down to the Volcanic Trench.
+          </p>
+
+          <div class="tutorial-strip">
+            <div class="control-chip"><kbd>W</kbd> / <kbd>&uarr;</kbd><span>Thrust &amp; Ascend</span></div>
+            <div class="control-chip"><kbd>S</kbd> / <kbd>&darr;</kbd><span>Brake &amp; Dive</span></div>
+            <div class="control-chip"><kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd><span>Trim Pitch</span></div>
+            <div class="control-chip"><kbd>Space</kbd><span>Boost</span></div>
+            <div class="control-chip"><kbd>E</kbd><span>Sonar</span></div>
+            <div class="control-chip"><kbd>Esc</kbd><span>Pause</span></div>
+          </div>
+
+          <div class="best-record" id="menuCareerSummary">Unlocked: Level 1 / 3 · Crystals: 0</div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" id="openLevelsBtn" type="button">Select Dive Level</button>
+            <button class="btn btn-secondary" id="quickLaunchBtn" type="button">Quick Launch</button>
+            <button class="btn btn-secondary" id="openGarageBtn" type="button">Submarine Garage</button>
+            <button class="btn btn-secondary" id="howToPlayBtn" type="button">Controls</button>
+            <button class="btn btn-ghost" id="openSettingsBtn" type="button">Settings &amp; Awards</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Level Selection Overlay -->
+      <section class="overlay-screen is-hidden" id="levelSelectScreen" aria-label="Level Selection">
+        <div class="panel-card panel-card--wide">
+          <div class="panel-header-row">
+            <div>
+              <div class="badge">EXPEDITION SECTORS</div>
+              <h2 class="panel-heading">Select Dive Level</h2>
+            </div>
+            <div class="button-row">
+              <button class="btn btn-secondary btn-sm" id="levelsGarageBtn" type="button">Submarine Garage</button>
+              <button class="btn btn-ghost btn-sm" id="levelsBackBtn" type="button">Back to Menu</button>
+            </div>
+          </div>
+
+          <div class="level-grid" id="levelGrid"></div>
+        </div>
+      </section>
+
+      <!-- 2B. Submarine Garage Overlay -->
+      <section class="overlay-screen is-hidden" id="garageScreen" aria-label="Submarine Garage">
+        <div class="panel-card panel-card--garage">
+          <div class="panel-header-row">
+            <div>
+              <div class="badge">NAUTILUS DRYDOCK · CUSTOMIZATION &amp; UPGRADES</div>
+              <h2 class="panel-heading">Submarine Garage</h2>
+            </div>
+            <div class="garage-header-actions">
+              <div class="crystal-pill" id="garageCrystalBalance">Crystals: 0</div>
+              <button class="btn btn-primary btn-sm" id="garageDeployBtn" type="button">Select Level</button>
+              <button class="btn btn-ghost btn-sm" id="garageBackBtn" type="button">Back</button>
+            </div>
+          </div>
+
+          <div class="garage-layout">
+            <!-- Left: Animated Preview + Model Selector + Stat Bars -->
+            <div class="garage-left">
+              <div class="garage-preview-box">
+                <canvas id="garagePreviewCanvas" width="380" height="190" aria-label="Animated submarine preview"></canvas>
+                <div class="garage-preview-caption" id="garagePreviewName">Nautilus Explorer</div>
+              </div>
+
+              <div class="garage-stats-card" id="garageStatsBars"></div>
+
+              <div class="sub-model-grid" id="subModelGrid"></div>
+            </div>
+
+            <!-- Right: Tabs (Upgrades / Customization) -->
+            <div class="garage-right">
+              <div class="garage-tabs">
+                <button class="tab-btn is-active" id="tabUpgradesBtn" type="button">System Upgrades</button>
+                <button class="tab-btn" id="tabCustomizeBtn" type="button">Visual Customization</button>
+              </div>
+
+              <div class="garage-tab-pane" id="garageUpgradesPane"></div>
+              <div class="garage-tab-pane is-hidden" id="garageCustomizePane"></div>
+
+              <div class="garage-feedback" id="garageFeedback">Select an upgrade or paint preset.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Controls & Briefing Overlay -->
+      <section class="overlay-screen is-hidden" id="tutorialScreen" aria-label="Controls Tutorial">
+        <div class="panel-card">
+          <div class="badge">PILOT BRIEFING</div>
+          <h2 class="panel-heading">Controls &amp; Mission Systems</h2>
+
+          <div class="tutorial-grid">
+            <div class="tutorial-item">
+              <strong>Inclination &amp; Lift (<kbd>A</kbd>/<kbd>D</kbd> or <kbd>&larr;</kbd>/<kbd>&rarr;</kbd>)</strong>
+              <p>Tilt your nose up or down to glide cleanly through narrow passages, vents, and thermal currents.</p>
+            </div>
+            <div class="tutorial-item">
+              <strong>Thrust &amp; Depth (<kbd>W</kbd>/<kbd>S</kbd> or <kbd>&uarr;</kbd>/<kbd>&darr;</kbd>)</strong>
+              <p>Accelerate upward or brake and dive. Forward momentum converts pitch angle into vertical lift.</p>
+            </div>
+            <div class="tutorial-item">
+              <strong>Hydro Boost &amp; Crystals (<kbd>Space</kbd>)</strong>
+              <p>Burn boost energy for surge speed. Collect Energy Crystals to fulfill level quotas, earn Credits, and refill O<sub>2</sub>.</p>
+            </div>
+            <div class="tutorial-item">
+              <strong>Biomes, Surges &amp; Supply Pods</strong>
+              <p>Watch for environmental surge alerts and open Supply Capsules (by contact or Sonar <kbd>E</kbd>) to restore O<sub>2</sub>, Hull, and Boost.</p>
+            </div>
+            <div class="tutorial-item tutorial-item--wide">
+              <strong>Active Sonar Pulse (<kbd>E</kbd>)</strong>
+              <p>Press <kbd>E</kbd> to emit a 520px sonar wave (5.5s cooldown). Echoes outline obstacles in dark depths and reveal hidden Underwater Relics for +5 Crystals, bonus Score, and O<sub>2</sub>.</p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" id="tutorialLevelsBtn" type="button">Choose Level</button>
+            <button class="btn btn-secondary" id="tutorialBackBtn" type="button">Back to Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Settings, Achievements & Progress Reset Overlay -->
+      <section class="overlay-screen is-hidden" id="settingsScreen" aria-label="Settings and Achievements">
+        <div class="panel-card panel-card--wide">
+          <div class="panel-header-row">
+            <div>
+              <div class="badge">SYSTEMS &amp; RECORD</div>
+              <h2 class="panel-heading">Settings &amp; Achievements</h2>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="settingsBackBtn" type="button">Back to Menu</button>
+          </div>
+
+          <div class="settings-layout">
+            <div class="settings-box">
+              <h3 class="section-title">Audio &amp; Progress</h3>
+              <div class="setting-row">
+                <span>Underwater Audio &amp; SFX</span>
+                <button class="btn btn-secondary btn-sm" id="toggleAudioBtn" type="button">Audio: ON</button>
+              </div>
+              <div class="career-stats" id="careerStatsBox"></div>
+              <div class="reset-area">
+                <button class="btn btn-danger btn-sm" id="resetProgressBtn" type="button">Reset Saved Progress</button>
+                <div class="reset-confirm is-hidden" id="resetConfirmBox">
+                  <span>Erase all unlocked levels, scores, and achievements?</span>
+                  <div class="button-row">
+                    <button class="btn btn-danger btn-sm" id="confirmResetBtn" type="button">Confirm Erase</button>
+                    <button class="btn btn-ghost btn-sm" id="cancelResetBtn" type="button">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-box">
+              <div class="garage-tabs">
+                <button class="tab-btn is-active" id="tabAchievementsBtn" type="button">Achievements</button>
+                <button class="tab-btn" id="tabCodexBtn" type="button">Relic Codex</button>
+              </div>
+              <div class="achievements-list" id="achievementsList"></div>
+              <div class="achievements-list is-hidden" id="relicCodexList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Pause Overlay -->
+      <section class="overlay-screen is-hidden" id="pauseScreen" aria-label="Pause Menu">
+        <div class="panel-card panel-card--compact" id="pausePanelCard">
+          <div class="badge">SIMULATION PAUSED</div>
+          <h2 class="panel-heading" id="pauseLevelTitle">Dive Hold</h2>
+          <p class="panel-copy" id="pauseStats">Progress: 0m</p>
+          <div class="button-row">
+            <button class="btn btn-primary" id="resumeBtn" type="button">Resume (Esc)</button>
+            <button class="btn btn-secondary" id="pauseRestartBtn" type="button">Restart (R)</button>
+            <button class="btn btn-secondary" id="pauseLevelsBtn" type="button">Levels</button>
+            <button class="btn btn-ghost" id="pauseMenuBtn" type="button">Menu</button>
+          </div>
+          <div class="pause-capture-row">
+            <button class="btn btn-ghost btn-sm" id="cleanPreviewBtn" type="button">Clean View (H)</button>
+            <button class="btn btn-secondary btn-sm" id="saveScreenshotBtn" type="button">Save Frame (.png)</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm pause-restore-pill is-hidden" id="restorePauseMenuBtn" type="button">
+          Show Pause Menu (H) · Esc Resume
+        </button>
+      </section>
+
+      <!-- 6. Game Over Overlay -->
+      <section class="overlay-screen is-hidden" id="gameOverScreen" aria-label="Game Over">
+        <div class="panel-card panel-card--compact">
+          <div class="badge badge--danger">EMERGENCY SURFACE</div>
+          <h2 class="panel-heading">Mission Failed</h2>
+          <p class="panel-copy panel-copy--warn" id="gameOverReason">Hull integrity lost.</p>
+          <div class="stats-grid" id="gameOverStats"></div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="retryBtn" type="button">Retry Level (R)</button>
+            <button class="btn btn-secondary" id="gameOverLevelsBtn" type="button">Levels</button>
+            <button class="btn btn-ghost" id="gameOverMenuBtn" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Victory Overlay -->
+      <section class="overlay-screen is-hidden" id="victoryScreen" aria-label="Victory">
+        <div class="panel-card panel-card--victory">
+          <div class="badge badge--success" id="victoryBadge">SECTOR CLEARED</div>
+          <h2 class="panel-heading" id="victoryTitle">Sector Complete!</h2>
+          <p class="panel-copy" id="victoryUnlockNote">New depth sector unlocked.</p>
+          <div class="victory-columns">
+            <div class="stats-grid" id="victoryStats"></div>
+            <div class="objectives-summary" id="victoryObjectives"></div>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-primary" id="nextLevelBtn" type="button">Next Level</button>
+            <button class="btn btn-secondary" id="playAgainBtn" type="button">Replay</button>
+            <button class="btn btn-secondary" id="victoryGarageBtn" type="button">Garage</button>
+            <button class="btn btn-secondary" id="victoryLevelsBtn" type="button">Levels</button>
+            <button class="btn btn-ghost" id="victoryMenuBtn" type="button">Menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="game-caption">Nautilus Inclinometer &middot; Game ID: G0562 &middot; Esc to Pause &middot; R to Restart</p>
   </main>
   <script src="main.js"></script>
 </body>
