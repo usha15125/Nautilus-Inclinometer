@@ -28,3 +28,8 @@
 Explore three distinct ocean environments while
 maintaining control of the submarine and completing
 underwater exploration challenges.
+## 🎮 Game Controls Guide
+
+For detailed keyboard controls, submarine movement,
+pitch adjustment, sonar, boost, and pause instructions,
+see the [Game Controls Guide](docs/CONTROLS.md).
