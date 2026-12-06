@@ -1,3 +1,8 @@
+// ============================================================
+// Nautilus Inclinometer - G0562
+// Main JavaScript game engine
+// Handles gameplay, submarine movement, controls and interactions.
+// ============================================================
 'use strict';
 
 /**
