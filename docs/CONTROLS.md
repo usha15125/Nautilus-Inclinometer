@@ -32,4 +32,4 @@ underwater exploration challenges.
 
 For detailed keyboard controls, submarine movement,
 pitch adjustment, sonar, boost, and pause instructions,
-see the [Game Controls Guide](docs/CONTROLS.md).
+For the quick controls summary, see the [Controls section in the main README](../README.md#controls).
